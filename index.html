@@ -1123,6 +1123,7 @@ async function pullHealthSteps(){
     const {data,error}=await stepClient.rpc('get_steps',{p_code:syncCode()});
     if(error){console.warn(error);return}
     const row=Array.isArray(data)?data[0]:data;if(!row)return;
+    try{localStorage.setItem('cw-lastsync',JSON.stringify(row))}catch(e){}renderHealthCard();
     if(row.day===dayKey()){if(walking){return}
       steps=row.steps;localStorage.setItem('cw-health',JSON.stringify({day:row.day,at:Date.parse(row.updated_at)||Date.now()}));save();renderSteps();renderHealthCard()}
   }catch(e){console.warn(e)}
@@ -1130,9 +1131,10 @@ async function pullHealthSteps(){
 function copyText(t,msg){try{navigator.clipboard.writeText(t).then(()=>toast(msg||'Kopiert'),()=>toast('Bitte manuell kopieren'))}catch(e){toast('Bitte manuell kopieren')}}
 function renderHealthCard(){const el=$('#healthcard');if(!el)return;
   if(!SUPABASE_URL){el.style.display='none';return}
-  const lbl=healthLabel();
-  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>♥ Apple Health</b><span class="mono">${lbl?'verbunden':'noch nicht verbunden'}</span></div>
-   <span class="mono" style="margin-top:6px">${lbl?lbl.replace('♥ Apple Health · ','Zuletzt aktualisiert: '):'Code unten in deinen Kurzbefehl eintragen'}</span>
+  const lbl=healthLabel();let last=null;try{last=JSON.parse(localStorage.getItem('cw-lastsync')||'null')}catch(e){}
+  const lastTxt=last?('Letzte Daten: '+new Date(last.updated_at).toLocaleString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' Uhr · '+fmt(last.steps)+' Schritte'):'Code unten in deinen Kurzbefehl eintragen';
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>♥ Apple Health</b><span class="mono">${lbl?'aktuell':last?'nicht aktuell':'noch nicht verbunden'}</span></div>
+   <span class="mono" style="margin-top:6px">${lbl?lbl.replace('♥ Apple Health · ','Zuletzt aktualisiert: '):lastTxt}</span>
    <div style="display:flex;gap:8px;align-items:center;margin-top:12px"><span style="flex:1;font:500 15px 'JetBrains Mono',monospace;background:#fff;border-radius:999px;padding:10px 14px;overflow:hidden;text-overflow:ellipsis">${syncCode()}</span>
    <button class="pill sm" onclick="copyText(syncCode(),'Code kopiert')">Kopieren</button></div>
    <div style="display:flex;gap:8px;margin-top:10px"><button class="pill sm" onclick="pullHealthSteps().then(()=>toast('Aktualisiert'))">Neu laden</button>
