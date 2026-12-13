@@ -507,6 +507,34 @@ nav button.on{background:var(--m);color:#111;animation:navpop .35s cubic-bezier(
 .acts-big svg{width:26px;height:26px;flex:none}
 .field{border-radius:0;background:#fff;box-shadow:inset 0 0 0 1.2px #111}
 #toast{background:#111;color:#fff;border-radius:999px}
+/* ===== Profil ===== */
+#profile{background:#fff}
+.pf-head{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 20px 0}
+.pf-ava{position:relative;display:block;width:124px;height:124px;cursor:pointer}
+.pf-ava i{display:block;width:100%;height:100%;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 1.5px #111}
+.pf-ava span{position:absolute;right:2px;bottom:2px;width:36px;height:36px;border-radius:50%;background:var(--m);color:#111;display:flex;align-items:center;justify-content:center;font:600 20px "Inter Tight";box-shadow:0 0 0 3px #fff}
+.pf-head h1{margin:14px 0 2px;font:600 26px "Inter Tight";letter-spacing:-.03em}
+.pf-head p{margin:0;font:500 15px "Inter Tight"}
+.pf-tags{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px;font:500 13px "Inter Tight"}
+.pf-xp{margin:22px 8px 0;padding:20px;border-radius:28px;background:var(--m);color:#111}
+.pf-xp .mono{color:#111}
+.pf-num{font:500 76px/.9 "Inter Tight";letter-spacing:-.06em;margin:8px 0 14px}
+.pf-num small{font-size:16px;letter-spacing:0;margin-left:4px}
+.pf-bar{height:12px;border-radius:999px;background:rgba(0,0,0,.15);overflow:hidden;margin-bottom:8px}
+.pf-bar i{display:block;height:100%;border-radius:999px;background:#111}
+.pf-how{margin:12px 0 0;font:500 12.5px "Inter Tight"}
+.pf-sec{padding:24px 20px 0}
+.pf-sec h3{margin:0 0 12px;font:600 18px "Inter Tight";letter-spacing:-.02em;padding-bottom:8px;border-bottom:1.2px solid #111}
+.pf-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
+.pf-b{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.pf-b i{width:58px;height:58px;border-radius:50%;background-size:cover;background-position:center;opacity:.35;filter:grayscale(1)}
+.pf-b.on i{opacity:1;filter:none;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--m)}
+.pf-b b{font:600 11.5px "Inter Tight"}
+.pf-b span{font:500 10.5px "Inter Tight";color:#555}
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pf-grid div{aspect-ratio:1;border-radius:16px;background-size:cover;background-position:center;cursor:pointer}
+.pf-empty{grid-column:1/-1;margin:0;padding:18px;border-radius:20px;border:1.2px dashed #111;font:500 13px "Inter Tight";text-align:center}
+
 /* ===== Abgerundet ===== */
 .rbtn,.btn,.walkrow .btn,.meet .btn{border-radius:999px!important}
 .pill,.pill.sm,#feed .pill,#chats .pill,.mchips .pill,.vtog,.vtog button,#healthcard .pill{border-radius:999px!important}
@@ -541,7 +569,7 @@ nav button.on{background:var(--m);color:#111;animation:navpop .35s cubic-bezier(
 
   <!-- QUESTS -->
   <section class="screen active" id="quests">
-    <div class="top"><div class="brand"><i></i>Creative Walks</div><div class="ava" id="meava"></div></div>
+    <div class="top"><div class="brand"><i></i>Creative Walks</div><div class="ava" id="meava" onclick="go('profile')" style="cursor:pointer"></div></div>
     <div class="hhead"><div><h1>Meine Quests<sup class="n" id="qn" style="font-size:11px">7</sup></h1><span id="qsub">Kreative Aufgaben für deinen Spaziergang</span></div>
       <button class="srch" onclick="go('map')" aria-label="Suchen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></div>
     <div class="stack" id="stack"></div>
@@ -628,6 +656,19 @@ nav button.on{background:var(--m);color:#111;animation:navpop .35s cubic-bezier(
     <div class="clist" id="clist"></div>
   </section>
 
+  <!-- PROFIL -->
+  <section class="screen" id="profile">
+    <div class="top"><div class="brand"><i></i>Mein Profil</div><button class="pill sm" onclick="editProfile()">Bearbeiten</button></div>
+    <div class="pf-head">
+      <label class="pf-ava" title="Profilbild ändern"><i id="pfava"></i><span>＋</span><input type="file" accept="image/*" hidden onchange="setAvatar(this)"></label>
+      <h1 id="pfname"></h1><p id="pflevel"></p>
+      <div class="pf-tags" id="pftags"></div>
+    </div>
+    <div class="pf-xp" id="pfxp"></div>
+    <div class="pf-sec"><h3>Meine Quests</h3><div class="pf-badges" id="pfbadges"></div></div>
+    <div class="pf-sec"><h3>Meine Fotos</h3><div class="pf-grid" id="pfgrid"></div></div>
+  </section>
+
   <div id="chatview">
     <div class="chead">
       <button class="back" onclick="closeChat()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -652,6 +693,7 @@ nav button.on{background:var(--m);color:#111;animation:navpop .35s cubic-bezier(
     <button data-s="feed" title="Feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M3 10h18M9 5l2 5M15 5l2 5"/></svg></button>
     <button data-s="steps" title="Schritte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></button>
     <button data-s="chats" title="Community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></button>
+    <button data-s="profile" title="Profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
   </nav>
 </div>
 <script>/* MapLibre GL JS 4.7.1 – BSD-3-Clause */
@@ -862,7 +904,8 @@ const CHATS=[
 /* ===== editorial helpers ===== */
 const ARR='<svg viewBox="0 0 12 12"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
-function userAv(u){if(u==='louis')return art('natur',4242);const h=hash(u);return art(QUESTS[h%7].id,h%997)}
+function myAvatar(){try{const a=localStorage.getItem('cw-avatar');if(a)return `url('${a}')`}catch(e){}return art('natur',4242)}
+function userAv(u){if(u==='louis'||u===myName())return myAvatar();const h=hash(u);return art(QUESTS[h%7].id,h%997)}
 const CHAT_ART={g1:'blau',g2:'natur',g3:'formen',g4:'herbst'};
 const pad=n=>String(n).padStart(2,'0');
 
@@ -878,6 +921,7 @@ function go(s){
   if(s==='steps')renderSteps();
   if(s==='quests')renderQuests();
   if(s==='chats')renderChats();
+  if(s==='profile')renderProfile();
   try{history.replaceState(null,'','#'+s)}catch(e){}
 }
 
@@ -1404,11 +1448,43 @@ setInterval(pullHealthSteps,5*60*1000);
 
 
 /* ===== Auto-Update: neue Version erkennen und neu laden ===== */
-const APP_VERSION='202612132143';
+const APP_VERSION='202612132149';
 async function checkUpdate(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();
   const m=t.match(/const APP_VERSION='(\d+)'/);if(m&&m[1]!==APP_VERSION){toast('Neue Version wird geladen …');setTimeout(()=>location.reload(),600)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 setTimeout(checkUpdate,1500);
+
+/* ===== PROFIL ===== */
+function totalXP(){const mine=POSTS.filter(p=>p.mine).length;return QUESTS.reduce((a,q)=>a+(done.has(q.id)?q.xp:0),0)+mine*10}
+function levelOf(xp){const lv=Math.floor(xp/100)+1;return {lv,cur:xp%100,next:100}}
+const LV_NAMES=['Neuling','Spaziergänger:in','Entdecker:in','Sammler:in','Künstler:in','Weltenbummler:in'];
+function renderProfile(){
+  const xp=totalXP(),L=levelOf(xp),mine=POSTS.filter(p=>p.mine);
+  $('#pfava').style.backgroundImage=myAvatar();
+  $('#pfname').textContent=myName();
+  $('#pflevel').textContent='Level '+L.lv+' · '+LV_NAMES[Math.min(L.lv-1,LV_NAMES.length-1)];
+  $('#pftags').innerHTML=`<span>/${mine.length} Fotos</span><span>/${done.size} Quests</span><span>/${fmt(steps)} Schritte heute</span>`;
+  $('#pfxp').innerHTML=`<div class="mono">Gesammelte XP</div><div class="pf-num">${fmt(xp)}<small>/XP</small></div>
+    <div class="pf-bar"><i style="width:${L.cur}%"></i></div><div class="mono" style="display:flex;justify-content:space-between"><span>Level ${L.lv}</span><span>noch ${L.next-L.cur} XP bis Level ${L.lv+1}</span></div>
+    <p class="pf-how">+XP für jede erledigte Quest · +10 XP pro Foto</p>`;
+  $('#pfbadges').innerHTML=QUESTS.map(q=>{const d=done.has(q.id),pr=Math.min(progress[q.id]||0,q.goal);
+    return `<button class="pf-b ${d?'on':''}" onclick="openQuest('${q.id}')"><i style="background-image:${art(q.id,77)}"></i><b>${esc(q.short)}</b><span>${d?'+'+q.xp+' XP ✓':pr+'/'+q.goal}</span></button>`}).join('');
+  $('#pfgrid').innerHTML=mine.length?mine.map(p=>`<div style="background-image:${p.img}" onclick="feedQ='all';openPost(${p.id});go('feed');setTimeout(()=>openPost(${p.id}),50)"></div>`).join('')
+    :`<p class="pf-empty">Noch keine eigenen Fotos. Starte eine Quest und lade dein erstes Bild hoch.</p>`;
+}
+function setAvatar(input){const f=input.files&&input.files[0];if(!f)return;const fr=new FileReader();
+  fr.onload=()=>{const im=new Image();im.onload=()=>{const sz=320,c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d');
+    const k=Math.max(sz/im.width,sz/im.height),w=im.width*k,h=im.height*k;g.drawImage(im,(sz-w)/2,(sz-h)/2,w,h);
+    try{localStorage.setItem('cw-avatar',c.toDataURL('image/jpeg',.82))}catch(e){toast('Bild zu groß');return}
+    renderProfile();renderQuests();toast('Profilbild gespeichert')};im.src=fr.result};fr.readAsDataURL(f);input.value=''}
+function editProfile(){openSheet(`<div class="grab"></div><div class="sheet-body"><span class="mono">Profil</span><h2 class="big">bearbeiten</h2>
+  <label class="pf-ava" style="margin:6px 0 14px"><i style="background-image:${myAvatar()}"></i><span>＋</span><input type="file" accept="image/*" hidden onchange="setAvatar(this);closeSheet()"></label>
+  <input class="field" id="pfn" maxlength="30" value="${esc(myName())}" placeholder="Dein Name">
+  <div class="vstack"><button class="btn full" onclick="saveProfile()">Speichern</button>
+  ${(()=>{try{return localStorage.getItem('cw-avatar')}catch(e){return null}})()?'<button class="btn light full" onclick="localStorage.removeItem(\'cw-avatar\');closeSheet();renderProfile();renderQuests()">Profilbild entfernen</button>':''}</div></div>`)}
+function saveProfile(){const n=$('#pfn').value.trim().replace(/\s+/g,'_').slice(0,30);if(!n){toast('Bitte einen Namen eingeben');return}
+  try{localStorage.setItem('cw-name',n)}catch(e){}POSTS.forEach(p=>{if(p.mine)p.user=n});closeSheet();renderProfile();renderQuests();toast('Gespeichert')}
+
 /* ===== persistence (this device only) ===== */
 const KEY='creative-walks-v1';
 const localKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1452,7 +1528,7 @@ function healthLabel(){try{const h=JSON.parse(localStorage.getItem('cw-health')|
 /* ===== init ===== */
 renderRoutes(); renderChips(); renderHealthCard(); pullHealthSteps(); renderQuests(); renderSteps();
 initCloud();
-const h0=(location.hash||'').slice(1); if(['map','feed','steps','chats'].includes(h0))go(h0);
+const h0=(location.hash||'').slice(1); if(['map','feed','steps','chats','profile'].includes(h0))go(h0);
 </script>
 </body>
 </html>
