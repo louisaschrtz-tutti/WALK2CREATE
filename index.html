@@ -291,130 +291,222 @@ nav button.on{background:#fff;color:#000}
 #toast{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#000;color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:-.01em;z-index:200;transition:.25s;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
-<style id="theme-created">
-/* ===== Theme: "created" – dunkel, bildstark, runde Karten mit weißem Rand ===== */
-:root{--bg:#ffffff;--grey:#8a8a8a;--rule:#e6e6e6;--orange:#0b0b0b;--lav:#141414;--lav-ink:#fff;--accent:#ff8ad8;
-  --dots:radial-gradient(rgba(0,0,0,.10) 1px,transparent 1.3px);--dots-w:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.3px)}
-body{background:#efc3de}
-@media (min-width:600px){body{background:#efc3de}}
-/* header like "‹ Created by Me" */
-.hhead{display:flex;align-items:flex-start;justify-content:space-between;padding:18px 20px 0}
-.hhead h1{margin:0;font-size:26px;font-weight:500;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
-.hhead h1 svg{width:18px;height:18px}
-.hhead span{display:block;color:var(--grey);font-size:13px;margin-top:3px;font-weight:500}
-.hhead .srch{width:40px;height:40px;display:flex;align-items:center;justify-content:center}
-/* fanned card stack */
-.stack{position:relative;height:300px;margin:6px 0 0;overflow:hidden}
-.stack button{position:absolute;top:30px;width:170px;height:210px;border-radius:30px;background-size:cover;background-position:center;box-shadow:0 18px 40px rgba(0,0,0,.25);transition:transform .25s}
-.stack button span{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);color:#000;font-weight:600;font-size:12px;padding:5px 10px;border-radius:999px}
-.stack .s0{left:-30px;transform:rotate(-14deg);top:56px}
-.stack .s1{left:70px;transform:rotate(-6deg);z-index:2}
-.stack .s2{left:190px;transform:rotate(7deg);top:20px;z-index:3}
-.stack .s3{left:300px;transform:rotate(14deg);top:60px;z-index:1}
-.stack button:active{transform:scale(.97)}
-.stats{margin:4px 20px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.stats div+div{border-left:1px solid var(--rule)}
-/* daily = "Recommended Presets:" */
-.panel{margin:20px 10px 0;padding:0;background:transparent!important;color:#000}
-.panel .head{display:none}
-.panel h2{font-size:19px!important;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0 10px 10px;text-transform:none}
-.panel h2 br{display:none}
+<style id="theme-magenta">
+/* ===== Theme: Magenta – flach, klar, schwarze Linien, Strichzeichnung ===== */
+:root{--m:#e3467d;--p:#f7d9de;--s:#efc890;--k:#111;
+  --bg:var(--p);--ink:#111;--card:transparent;--grey:#5a2a3a;--rule:#111;--orange:var(--m);--lav:var(--s);--lav-ink:#111;--black:#111;--accent:#111;--pink:var(--m);
+  --dots:none;--dots-w:none}
+body{background:#5b5b5b}
+@media (min-width:600px){body{background:#5b5b5b}#phone{border-color:#111}}
+.screen,.dark,.orange,#chats,#chatview,.sheet{background-image:none!important}
+.big{font-family:"Inter Tight",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:-.05em;line-height:.88}
+.mono{font-family:"Inter Tight";font-weight:500;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+sup.n{font-family:"Inter Tight";font-weight:500}
+/* header row like "FREELANCERS • UK" */
+.top{padding:16px 20px 0}
+.brand{font-family:"Inter Tight";font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.brand i{width:8px;height:8px;border-radius:50%;background:#111;clip-path:none}
+.ava{width:34px;height:34px;border:0;box-shadow:0 0 0 1.5px #111}
+.hhead{display:none}
+#stack{display:none}
+/* buttons – rectangular like the reference */
+.rbtn,.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;border-radius:0;background:#111;color:#fff;font:500 14px "Inter Tight";letter-spacing:-.01em;padding:0 14px}
+.rbtn.out,.btn.light{background:transparent;color:#111;box-shadow:inset 0 0 0 1.5px #111}
+.btn .arr{display:none}
+.btn.full{width:100%}
+.pill{border-radius:0;height:30px;padding:0 12px;font:500 12.5px "Inter Tight";background:transparent;color:#111;box-shadow:inset 0 0 0 1.2px #111}
+.pill.out{color:inherit;box-shadow:inset 0 0 0 1.2px currentColor;background:transparent}
+.pill.white,.pill.on{background:#111;color:#fff;box-shadow:none}
+.pill.sm{height:28px}
+.arr{border-radius:0;border:1.2px solid currentColor;width:26px;height:26px}
+.arr.fill{background:#111;color:#fff}
+/* nav */
+nav{background:#111;border-radius:0;padding:5px;box-shadow:none;bottom:calc(14px + env(safe-area-inset-bottom))}
+nav button{border-radius:0;color:#9a9a9a;height:42px}
+nav button.on{background:var(--m);color:#111}
+/* ---------- QUESTS ---------- */
+#quests{background:var(--p)}
+.hero{padding:14px 20px 0}
+.hero h2{margin:0;font:500 38px/1.02 "Inter Tight";letter-spacing:-.045em;max-width:300px}
+.hero svg{display:block;width:100%;height:auto;margin:6px 0 4px}
+.hero p{margin:0 0 14px;font:500 13.5px/1.35 "Inter Tight";max-width:240px}
+.hero .hbtns{display:flex;flex-direction:column;gap:6px}
+.stats{display:flex;gap:16px;margin:18px 20px 0;padding:10px 0;border:0;border-top:1px solid #111;border-bottom:1px solid #111}
+.stats div{flex:none;padding:0!important;border:0!important}
+.stats b{display:inline;font:500 13px "Inter Tight";letter-spacing:0}
+.stats b::before{content:"/"}
+.stats .mono{display:inline;margin-left:4px;color:#111;font-size:13px;text-transform:none;letter-spacing:0}
+/* daily on magenta */
+.panel{margin:22px 0 0;padding:20px;border-radius:0;background:var(--m)!important;color:#111}
+.panel .head{display:flex!important;padding:0}.panel .head .mono{color:#111}
+.panel h2{font:500 54px/.86 "Inter Tight"!important;letter-spacing:-.055em;text-transform:uppercase;margin:12px 0 14px;color:#111}
+.panel h2::after{content:"";display:inline-block;width:2px;height:.8em;background:#111;margin-left:6px;vertical-align:-.05em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .panel .pills{display:none}
-.dcard{background:transparent;border-radius:34px;overflow:visible}
-.dcard .img{height:250px;margin:0;border-radius:34px;border:4px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.18)}
-.dcard .body{padding:14px 12px 4px}
-.dcard h3{font-size:24px}
-/* Top Walker – dark bottom section */
-.creators{margin:22px 0 0;padding:20px 0 26px;background:#0b0b0b;background-image:var(--dots-w);background-size:18px 18px;color:#fff;border-radius:34px 34px 0 0}
-.creators .hd{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px}
-.creators .hd b{font-size:19px;font-weight:500;letter-spacing:-.02em}
-.creators .hd span{font-size:12px;color:#aaa}
-.creators .row{display:flex;gap:14px;align-items:flex-end;overflow-x:auto;padding:18px 20px 0}
+.dcard{background:transparent;border-radius:0;color:#111}
+.dcard .img{height:220px;margin:0;border-radius:0;border:0;box-shadow:none}
+.dcard .body{padding:12px 0 0;border-bottom:1px solid #111}
+.dcard h3{font:600 15px "Inter Tight";letter-spacing:-.01em;text-transform:none}
+.dcard p{font:500 13px/1.35 "Inter Tight";margin:4px 0 8px}
+.dcard .mono{color:#111!important}
+.dcard .meta{padding-bottom:12px}
+.dcard .meta b{font:500 34px "Inter Tight";letter-spacing:-.04em}
+.dcard .meta b::after{content:" /start";font-size:12px;letter-spacing:0}
+.dcard .arr.fill{border-radius:0;width:40px!important;height:40px!important}
+/* Top Walker on sand – like the profile screen */
+.creators{margin:0;padding:22px 20px 24px;border-radius:0;background:var(--s)!important;color:#111}
+.creators .hd b{font:600 16px "Inter Tight"}.creators .hd span{color:#111;font-size:12px}
+.creators .row{display:flex;gap:14px;align-items:flex-end;overflow-x:auto;padding:16px 0 0}
 .creators .row::-webkit-scrollbar{display:none}
-.creators .u{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11.5px;color:#bbb}
-.creators .u i{display:block;width:66px;height:66px;border-radius:50%;background-size:cover;background-position:center}
-.creators .u.me i{width:92px;height:92px;box-shadow:0 0 0 3px #0b0b0b,0 0 0 5px #fff}
-.creators .u.me em{font-style:normal;background:#2a2a2a;color:#fff;padding:5px 10px;border-radius:999px;font-weight:600}
-/* lists on white */
-.sech{padding:28px 20px 8px}
-.sech h2{font-size:56px}
-.qrow{border-top:1px solid var(--rule)}.qrow:last-child{border-bottom:1px solid var(--rule)}
-.qrow .th{border-radius:16px}
-.mosaic div{border-radius:26px;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.12)}
-.mosaic div.o{background:#0b0b0b;box-shadow:none;border-color:#0b0b0b}
-.foot h4 .hl{color:var(--accent)}
-/* everything else dark like "created" */
-.orange,#chats,#chatview{background-color:#0b0b0b!important;background-image:var(--dots-w)!important;background-size:18px 18px!important;color:#fff}
-#chats .brand,#chats .crow .t b,#chats .title .big,#chats .mono{color:#fff}
-#chats .crow{border-color:#262626}
-#chats .crow .t span{color:#9a9a9a}
-#chats .crow.unread .t span{color:#fff}
-#chats .pill{background:#1e1e1e;color:#fff;box-shadow:none}
-#chats .pill.out{background:transparent;box-shadow:inset 0 0 0 1.5px #555;color:#ddd}
-.meet{background:#161616;color:#fff;border-radius:34px;padding:10px}
-.meet .img{border:3px solid #fff;border-radius:28px}
-.meet .mono{color:#aaa}
-.meet .btn{background:#fff;color:#000}.meet .btn .arr{background:#000;color:#fff}
-.badge{background:var(--accent);color:#000}
-.cav{box-shadow:0 0 0 2px #0b0b0b,0 0 0 3.5px #444}
-/* chat view */
-.chead b{color:#fff}.chead .mono{color:#999}
-.chead .back{background:#1e1e1e;box-shadow:none}.chead .back svg path{stroke:#fff}
-.m{background:#1c1c1c;color:#fff}
-.m .mono{color:#9a9a9a}
-.m.me2{background:#fff;color:#000}
-.m.event{background:#222;color:#fff}
-.m.event .mono{color:#aaa!important}
-.cinput{background:#1c1c1c;box-shadow:none}
-.cinput input{color:#fff}
-.cinput .ib{background:#2a2a2a}.cinput .ib svg path{stroke:#fff}
-.cinput button.ib{background:#fff}.cinput button.ib svg path{stroke:#000}
-.typing{color:#999}
-/* steps dark */
-#steps .mono{color:#aaa}
-.stephero .big{color:#fff}
-.segs i{background:#262626}.segs i.on{background:#fff}.segs i.on.last{background:var(--accent)}
-.minis div{background:#161616;color:#fff;border-radius:26px}
-.minis .mono{color:#999!important}
-.walkrow .btn{background:#fff;color:#000}.walkrow .btn .arr{background:#000;color:#fff}
-.walkrow .btn.on{background:var(--accent);color:#000}
-.weekcard{background:#161616;color:#fff;border-radius:30px}
-.weekcard .mono{color:#999!important}
-.bars i{background:#2c2c2c}.bars i.goal{background:#fff}.bars i.today{background:var(--accent)}
-.bars .mono{color:#999!important}
-.qsteps{background:#161616;color:#fff;border-radius:30px}
-.qsteps .mono{color:#999!important}
-.qsteps .arr.fill{background:#fff;color:#000;border-color:#fff}
-#healthcard{color:#fff}
-#healthcard .pill{background:#fff;color:#000}
-#healthcard .pill.out{background:transparent;color:#fff!important;box-shadow:inset 0 0 0 1.5px #555}
-#healthcard span[style*="background:#fff"]{background:#1f1f1f!important;color:#fff}
-.note{color:#777!important}
-/* feed tweaks */
-.masonry .g{border-radius:22px}
-.post{background:#141414}
-.post .img{border:3px solid #fff}
-/* nav – frosted glass */
-nav{background:rgba(40,40,40,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.08)}
-nav button.on{background:rgba(255,255,255,.18);color:#fff}
-nav button{color:#cfcfcf}
-/* quest sheet – dark with big action rows like Publish / Edit / Add Style */
-.sheet{background:#0b0b0b;background-image:var(--dots-w);background-size:18px 18px;color:#fff}
-.sheet .grab{background:#444}
-.sheet-hero{height:300px;border-radius:34px;border:4px solid #fff}
-.sheet-body .mono{color:#999!important}
-.sheet-body p{color:#ddd}
-.sheet .steps-list li{border-color:#262626;color:#fff}
-.sheet .field{background:#1c1c1c;color:#fff}
-.acts-big{display:flex;flex-direction:column;gap:4px;margin:10px 0 6px}
-.acts-big button,.acts-big label{display:flex;align-items:center;gap:14px;font-size:44px;font-weight:600;letter-spacing:-.05em;line-height:1.15;color:#fff;cursor:pointer;text-align:left}
-.acts-big svg{width:34px;height:34px;flex:none}
-.sheet .btn{background:#fff;color:#000}.sheet .btn .arr{background:#000;color:#fff}
-.sheet .btn.light{background:#1c1c1c;color:#fff}.sheet .btn.light .arr{background:#fff;color:#000}
-.sheet .pill.out{color:#fff}
-.sheet-body h2.big{color:#fff}
-#toast{background:#fff;color:#000}
+.creators .u{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 11.5px "Inter Tight";color:#111}
+.creators .u i{display:block;width:58px;height:58px;border-radius:50%;background-size:cover;background-position:center}
+.creators .u.me i{width:84px;height:84px;box-shadow:0 0 0 2px #111}
+.creators .u.me em{font-style:normal;font-weight:600}
+/* list on magenta like "DESIGN / freelancers" */
+.mag{background:var(--m);padding:22px 0 26px;margin-top:0}
+.mag .sech{padding:0 20px 6px;display:block}
+.mag .sech .mono{display:flex;justify-content:space-between;color:#111!important;margin-bottom:14px}
+.mag .sech h2{font-size:72px}
+.mag .sech h2 br{display:none}
+.qlist{padding:0 20px}
+.qrow{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid #111;text-align:left;width:100%}
+.qrow:last-child{border-bottom:1px solid #111}
+.qrow .t{flex:1;min-width:0}
+.qrow b{display:block;font:600 15px "Inter Tight";letter-spacing:-.01em;text-transform:none}
+.qrow p{margin:4px 0 10px;font:500 12.5px/1.35 "Inter Tight";max-width:230px}
+.qrow .tags{display:flex;gap:14px;font:500 12.5px "Inter Tight"}
+.qrow .num{margin-top:12px;font:500 34px "Inter Tight";letter-spacing:-.04em;line-height:1}
+.qrow .num small{font-size:12px;letter-spacing:0;margin-left:3px}
+.qrow .th{width:46px;height:46px;border-radius:50%;flex:none;margin-top:2px;box-shadow:0 0 0 1.5px #111}
+.qrow.done b{text-decoration:line-through}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:20px 20px 0}
+.mosaic div{border-radius:0;border:0;box-shadow:none}
+.mosaic div.o{background:#111!important}
+.mosaic .arr{background:#fff;color:#111;border:0}
+.foot{padding:22px 20px 0}
+.foot h4{font:500 26px/1.05 "Inter Tight";letter-spacing:-.04em;text-transform:none;margin-bottom:14px}
+.foot h4 .hl{color:#fff}.foot h4 u{text-decoration-thickness:1.5px}
+.mag p.mono{color:#111!important}.mag p.mono button{color:#111!important}
+/* ---------- FEED on magenta ---------- */
+#feed.dark{background-color:var(--m)!important;color:#111}
+#feed .brand{color:#111}
+.feedtop .mono{color:#111}
+#feed .title .big{color:#111;font-size:84px}
+#feed .pill{background:transparent;color:#111;box-shadow:inset 0 0 0 1.2px #111}
+#feed .pill.on,#feed .pill.white{background:#111;color:#fff;box-shadow:none}
+.qintro{margin:14px 20px 0;padding:12px 0;background:transparent;border-radius:0;border-top:1px solid #111;border-bottom:1px solid #111;color:#111}
+.qintro b{font:600 16px "Inter Tight";text-transform:none}
+.qintro .mono{color:#111}
+.qintro .th{border-radius:50%}
+.vtog{background:transparent;box-shadow:inset 0 0 0 1.2px #111;border-radius:0}
+.vtog button{border-radius:0;color:#111}.vtog button.on{background:#111;color:#fff}
+.masonry{columns:2;column-gap:6px;padding:16px 20px 0}
+.masonry .g{border-radius:0;margin-bottom:6px}
+.masonry .g.mine::after{background:#111;color:#fff;border-radius:0}
+.post{margin:16px 20px 0;background:transparent;border-radius:0;color:#111;border-bottom:1px solid #111}
+.post .img{margin:0;border-radius:0;border:0}
+.post .img .pill{background:#111!important;color:#fff!important}
+.post .body{padding:12px 0 14px;background:transparent}
+.post h3{font:600 16px "Inter Tight";letter-spacing:-.01em}
+.post .by .mono{color:#111}
+.post .acts .pill{background:transparent!important;color:#111!important;box-shadow:inset 0 0 0 1.2px #111}
+.post .acts .arr{color:#111!important;border-color:#111}
+.lk.liked{background:#111!important;color:#fff!important}
+.lk.liked path{fill:#fff}
+.empty{background:var(--p);color:#111;border-radius:0}
+/* ---------- STEPS on magenta ---------- */
+#steps.orange{background-color:var(--m)!important;color:#111}
+#steps .mono,#steps .brand{color:#111}
+.stephero .big{color:#111;font-size:118px;letter-spacing:-.06em}
+.stephero .of{font:500 16px "Inter Tight";color:#111}
+.segs i{border-radius:0;height:22px;background:rgba(0,0,0,.14)}.segs i.on{background:#111}.segs i.on.last{background:#fff}
+.rep{overflow:hidden;margin:18px 0 0;padding:0}
+.rep span{display:block;white-space:nowrap;font:600 96px/.82 "Inter Tight";letter-spacing:-.06em;text-transform:uppercase;color:var(--p);margin-left:-12px}
+.rep span:nth-child(2){margin-left:-60px}.rep span:nth-child(3){margin-left:-24px}
+.minis{gap:0;padding:18px 20px 0}
+.minis div{background:transparent;border-radius:0;border-top:1px solid #111;border-bottom:1px solid #111;padding:12px 0;color:#111}
+.minis div+div{border-left:1px solid #111;padding-left:12px}
+.minis b{font:500 30px "Inter Tight";letter-spacing:-.04em}
+.minis .mono{color:#111!important}
+.walkrow{padding:18px 20px 0}
+.walkrow .btn{height:50px;background:#111;color:#fff}
+.walkrow .btn.on{background:#fff;color:#111}
+.weekcard{margin:18px 20px 0;background:var(--p);border-radius:0;color:#111;padding:16px}
+.weekcard .hd b{font:600 16px "Inter Tight";text-transform:none}
+.weekcard .mono,.bars .mono{color:#111!important}
+.bars i{border-radius:0;background:rgba(0,0,0,.12)}.bars i.goal{background:#111}.bars i.today{background:var(--m)}
+.qsteps{margin:8px 20px 0;background:var(--p);border-radius:0;color:#111;padding:10px}
+.qsteps .th{border-radius:50%}
+.qsteps b{font:600 14px "Inter Tight"}
+.qsteps .mono{color:#111!important}
+.qsteps .arr.fill{background:#111;color:#fff;border-color:#111}
+#healthcard{background:var(--s)!important;color:#111}
+#healthcard b{font:600 16px "Inter Tight";text-transform:none}
+#healthcard .pill{background:#111;color:#fff;box-shadow:none}
+#healthcard .pill.out{background:transparent;color:#111!important;box-shadow:inset 0 0 0 1.2px #111}
+#healthcard span[style*="background:#fff"]{border-radius:0!important}
+.note{color:#111!important;opacity:.75}
+/* ---------- CHATS on light pink ---------- */
+#chats{background-color:var(--p)!important;color:#111}
+#chats .brand,#chats .crow .t b,#chats .title .big,#chats .mono{color:#111}
+#chats .title .big{font-size:72px}
+#chats .pill{background:transparent;color:#111;box-shadow:inset 0 0 0 1.2px #111}
+#chats .pill:not(.out){background:#111;color:#fff;box-shadow:none}
+.meet{margin:16px 0 0;background:var(--s);border-radius:0;color:#111;padding:20px;clip-path:none}
+.meet .img{border-radius:0;border:0;height:150px}
+.meet .img .pill{background:#111;color:#fff}
+.meet h3{font:500 34px/.95 "Inter Tight";letter-spacing:-.045em;text-transform:uppercase}
+.meet .mono{color:#111}
+.meet .btn{background:#111;color:#fff}
+.clist{padding:8px 20px 0}
+.crow{border-top:1px solid #111}.crow:last-child{border-bottom:1px solid #111}
+.crow .t b{font:600 15px "Inter Tight";text-transform:none}
+.crow .t span{color:#5a2a3a}
+.cav,.cav.grp{border-radius:50%!important;box-shadow:0 0 0 1.5px #111}
+.badge{background:var(--m);color:#111;border-radius:0}
+#chatview{background-color:var(--p)!important;color:#111}
+.chead b{font:600 18px "Inter Tight";color:#111;text-transform:none}
+.chead .mono{color:#5a2a3a}
+.chead .back{background:transparent;box-shadow:inset 0 0 0 1.2px #111;border-radius:0}
+.chead .back svg path{stroke:#111}
+.m{background:#fff;color:#111;border:0;border-radius:0}
+.m .mono{color:#5a2a3a}
+.m.me2{background:var(--m);color:#111}
+.m.event{background:var(--s);color:#111}
+.m.event .mono{color:#111!important}
+.cinput{background:#fff;border-radius:0;border:1.2px solid #111;box-shadow:none}
+.cinput input{color:#111}
+.cinput .ib{background:transparent;border-radius:0}.cinput .ib svg path{stroke:#111}
+.cinput button.ib{background:#111;border-radius:0}.cinput button.ib svg path{stroke:#fff}
+.typing{color:#5a2a3a}
+/* ---------- MAP ---------- */
+.msearch{border-radius:0;border:1.2px solid #111;box-shadow:none}
+.mchips .pill{background:#111;color:#fff}
+.mchips .pill.white{background:#fff;color:#111;box-shadow:inset 0 0 0 1.2px #111}
+.fab{border-radius:0;background:#fff;border:1.2px solid #111;box-shadow:none}
+.rcard,.mapcard{border-radius:0;border:1.2px solid #111;box-shadow:none}
+.rcard .th,.mapcard .ph{border-radius:50%}
+.lpin .ph{border:3px solid var(--m);border-radius:50%}
+.lpin .tail{background:var(--m)}
+.lpin.mine .ph{border-color:#111}.lpin.mine .tail{background:#111}
+.lpin .ct{background:#111;color:#fff;border-color:var(--m);border-radius:0}
+/* ---------- SHEETS ---------- */
+.sheet{background:var(--p)!important;color:#111;border-radius:0;left:0;right:0;bottom:0}
+.sheet .grab{background:#111;border-radius:0;height:3px}
+.sheet-hero{height:240px;border-radius:0;border:0;margin:10px 20px 0}
+.sheet-hero .pill{background:#111;color:#fff}
+.sheet-body{padding:16px 20px 4px}
+.sheet-body .mono{color:#111!important}
+.sheet-body h2{font-size:48px;color:#111}
+.sheet-body p{color:#111;font-size:14px}
+.sheet .steps-list li{border-color:#111;color:#111;font:500 15px "Inter Tight"}
+.acts-big{display:flex;flex-direction:column;margin:8px 0 6px;border-top:1px solid #111}
+.acts-big button,.acts-big label{display:flex;align-items:center;gap:12px;font:500 34px/1 "Inter Tight";letter-spacing:-.045em;color:#111;padding:12px 0;border-bottom:1px solid #111;cursor:pointer;text-align:left}
+.acts-big svg{width:26px;height:26px;flex:none}
+.field{border-radius:0;background:#fff;box-shadow:inset 0 0 0 1.2px #111}
+#toast{background:#111;color:#fff;border-radius:0}
 </style>
+
 
 </head>
 <body>
@@ -426,6 +518,27 @@ nav button{color:#cfcfcf}
     <div class="hhead"><div><h1>Meine Quests<sup class="n" id="qn" style="font-size:11px">7</sup></h1><span id="qsub">Kreative Aufgaben für deinen Spaziergang</span></div>
       <button class="srch" onclick="go('map')" aria-label="Suchen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></div>
     <div class="stack" id="stack"></div>
+    <div class="hero"><h2>Geh raus und mach was Kreatives</h2><svg viewBox="0 0 320 230" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M40 210 C90 200 230 204 300 212"/>
+ <path d="M62 40 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6z" fill="#fff"/>
+ <path d="M262 26 l4 -9 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4z"/>
+ <path d="M96 70 c-10 -12 -26 -6 -22 6" /><circle cx="92" cy="92" r="3" fill="#111"/>
+ <path d="M246 120 c0 -14 22 -14 22 0 c0 10 -11 22 -11 22 s-11 -12 -11 -22z" fill="#fff"/><circle cx="257" cy="119" r="3.5"/>
+ <path d="M52 196 v-26"/><circle cx="52" cy="164" r="7" fill="#fff"/><path d="M52 158 v-5 M58 164 h5 M46 164 h-5 M52 170 v5"/>
+ <path d="M226 74 c12 -4 22 6 30 0"/><path d="M226 86 c12 -4 22 6 30 0"/>
+ <path d="M151 150 L132 200 L150 205 L170 158" fill="var(--p,#f7d9de)"/>
+ <path d="M178 150 L198 196 L214 190 L194 148" fill="var(--p,#f7d9de)"/>
+ <ellipse cx="138" cy="206" rx="14" ry="6" fill="#111"/><ellipse cx="210" cy="196" rx="14" ry="6" fill="#111" transform="rotate(-18 210 196)"/>
+ <path d="M146 86 C134 100 134 136 144 154 L198 154 C206 132 204 98 190 86 Z" fill="#fff"/>
+ <circle cx="168" cy="62" r="21" fill="#fff"/>
+ <path d="M147 64 C140 34 184 26 192 50 C198 66 190 80 184 70 C178 54 162 50 150 60 Z" fill="#111"/>
+ <path d="M162 70 c3 3 7 3 10 0"/><circle cx="160" cy="62" r="1.6" fill="#111"/><circle cx="174" cy="62" r="1.6" fill="#111"/>
+ <rect x="148" y="100" width="42" height="28" rx="5" fill="#fff"/><circle cx="169" cy="114" r="8.5"/><circle cx="169" cy="114" r="3.5" fill="#111"/><path d="M178 100 v-5 h8 v5"/>
+ <path d="M148 110 c-6 2 -8 10 -2 14" /><path d="M190 110 c6 2 8 10 2 14"/>
+ <path d="M196 92 l18 -14" /><path d="M210 72 l10 -4 M214 82 l12 2 M206 66 l4 -10"/>
+</svg>
+      <p>Kleine Quests für deinen Spaziergang: fotografieren, sammeln, entdecken. Alles landet im Feed und auf der Karte.</p>
+      <div class="hbtns"><button class="rbtn out" onclick="openQuest(QUESTS[0].id)">Daily Quest starten</button><button class="rbtn" onclick="go('feed')">Zum Feed</button></div></div>
     <div class="stats">
       <div><b id="qs-streak">6</b><span class="mono">Tage Streak</span></div>
       <div><b id="qs-done">1</b><span class="mono">Erledigt</span></div>
@@ -433,7 +546,8 @@ nav button{color:#cfcfcf}
     </div>
     <div class="panel" id="daily"></div>
     <div class="creators" id="creators"></div>
-    <div class="sech"><h2 class="big">alle<br>quests</h2><span class="mono" style="color:var(--grey)">02 — Liste</span></div>
+    <div class="mag">
+    <div class="sech"><span class="mono"><span>Creative Walks</span><span>• DE</span></span><h2 class="big">quests</h2></div>
     <div class="qlist" id="qlist"></div>
     <div class="mosaic" id="mosaic"></div>
     <div class="foot">
@@ -441,6 +555,7 @@ nav button{color:#cfcfcf}
       <button class="btn full" onclick="openCreate()">Eigene Quest erstellen <span class="arr"><svg viewBox="0 0 12 12"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
     </div>
       <p class="mono" style="color:var(--grey);margin:16px 0 0;text-align:center">Deine Daten bleiben auf diesem Gerät gespeichert · <button class="mono" style="text-decoration:underline;color:var(--grey)" onclick="resetAll()">Zurücksetzen</button></p>
+    </div>
   </section>
 
   <!-- MAP -->
@@ -482,6 +597,7 @@ nav button{color:#cfcfcf}
       <span class="mono" id="healthsrc" style="display:block;margin-top:8px"></span>
     </div>
     <div class="segs" id="segs"></div>
+    <div class="rep"><span>walk walk walk</span><span>walk walk walk</span><span>walk walk walk</span></div>
     <div class="minis">
       <div><b id="km">0</b><span class="mono">Kilometer</span></div>
       <div><b id="kcal">0</b><span class="mono">kcal</span></div>
@@ -774,9 +890,9 @@ function renderQuests(){
       <div class="body"><h3>${esc(d.name)}</h3><p>${esc(d.desc)}</p><span class="mono" style="color:var(--grey)">Fortschritt ${progress[d.id]}/${d.goal} · ${POSTS.filter(p=>p.q===d.id).length} Bilder in der Community</span>
       <div class="meta"><b>Quest starten</b><button class="arr fill" onclick="openQuest('${d.id}')" style="width:38px;height:38px">${ARR}</button></div></div></div>`;
   $('#qlist').innerHTML=QUESTS.slice(1).map((q,i)=>{const p=Math.min(progress[q.id],q.goal),isD=done.has(q.id);
-    return `<button class="qrow" onclick="openQuest('${q.id}')"><div class="th" style="background-image:${art(q.id,77)}"></div>
-    <div class="t"><b class="${isD?'done-t':''}">${esc(q.name)}</b><span class="mono"><span>${pad(i+1)}</span><span>${isD?'Erledigt ✓':p+'/'+q.goal}</span><span class="prog"><i style="width:${p/q.goal*100}%"></i></span><span>+${q.xp} XP</span></span></div>
-    <span class="arr ${isD?'fill':''}">${ARR}</span></button>`}).join('');
+    return `<button class="qrow ${isD?'done':''}" onclick="openQuest('${q.id}')"><div class="t"><b>${esc(q.name)}</b><p>${esc(q.desc)}</p>
+    <div class="tags"><span>/${isD?'erledigt':p+' von '+q.goal}</span><span>/${POSTS.filter(x=>x.q===q.id).length} Bilder</span></div>
+    <div class="num">+${q.xp}<small>/XP</small></div></div><div class="th" style="background-image:${art(q.id,77)}"></div></button>`}).join('');
   const pics=POSTS.slice(0,5);
   $('#mosaic').innerHTML=`<div style="background-image:${pics[0].img}"><span class="arr">${ARR}</span></div><div class="o"></div><div class="w" style="background-image:${pics[2].img}"><span class="arr">${ARR}</span></div><div class="o" style="background:var(--lav)"></div><div style="background-image:${pics[4].img}"><span class="arr">${ARR}</span></div>`;
   $('#mosaic').querySelectorAll('div').forEach((el,i)=>el.onclick=()=>{feedQ='all';go('feed')});
@@ -843,7 +959,7 @@ function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.r
 /* ===== FEED ===== */
 function renderFeed(){
   const list=POSTS.filter(p=>feedQ==='all'||p.q===feedQ);
-  $('#feedtitle').innerHTML=feedQ==='all'?'created':esc((QUESTS.find(q=>q.id===feedQ).short||'').toLowerCase());
+  $('#feedtitle').innerHTML=feedQ==='all'?'feed':esc((QUESTS.find(q=>q.id===feedQ).short||'').toLowerCase());
   $('#feedtitle').style.fontSize=feedQ==='all'?'':($('#feedtitle').textContent.length>8?'64px':'88px');
   $('#highlights').innerHTML=`<button class="pill ${feedQ==='all'?'on':''}" onclick="feedQ='all';renderFeed()">Alle<sup class="n">${POSTS.length}</sup></button>`+
     QUESTS.map(q=>`<button class="pill ${feedQ===q.id?'on':''}" onclick="feedQ='${q.id}';renderFeed()">${esc(q.short)}<sup class="n">${POSTS.filter(p=>p.q===q.id).length}</sup></button>`).join('');
