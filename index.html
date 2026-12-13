@@ -506,7 +506,32 @@ nav button.on{background:var(--m);color:#111;animation:navpop .35s cubic-bezier(
 .acts-big button,.acts-big label{display:flex;align-items:center;gap:12px;font:500 34px/1 "Inter Tight";letter-spacing:-.045em;color:#111;padding:12px 0;border-bottom:1px solid #111;cursor:pointer;text-align:left}
 .acts-big svg{width:26px;height:26px;flex:none}
 .field{border-radius:0;background:#fff;box-shadow:inset 0 0 0 1.2px #111}
-#toast{background:#111;color:#fff;border-radius:0}
+#toast{background:#111;color:#fff;border-radius:999px}
+/* ===== Abgerundet ===== */
+.rbtn,.btn,.walkrow .btn,.meet .btn{border-radius:999px!important}
+.pill,.pill.sm,#feed .pill,#chats .pill,.mchips .pill,.vtog,.vtog button,#healthcard .pill{border-radius:999px!important}
+.arr,.dcard .arr.fill,.qsteps .arr.fill{border-radius:50%!important}
+.field,.msearch,.cinput{border-radius:999px!important}
+.cinput .ib,.cinput button.ib,.chead .back,.fab{border-radius:50%!important}
+.panel,.creators,.mag,.meet{border-radius:28px!important;margin-left:8px!important;margin-right:8px!important}
+.panel{margin-top:18px!important}.creators,.mag{margin-top:8px!important}
+.dcard .img,.meet .img,.sheet-hero,.post .img,.mosaic div,.masonry .g{border-radius:20px!important}
+.weekcard,.qsteps,#healthcard,.minis div,.empty,.qintro,.rcard,.mapcard{border-radius:22px!important}
+.minis{gap:6px!important}.minis div{border:1.2px solid #111!important;padding:12px!important}
+.minis div+div{border-left:1.2px solid #111!important}
+.qintro{border:1.2px solid #111!important;padding:12px 14px!important}
+.stats{border-radius:999px;border:1.2px solid #111!important;padding:10px 16px!important}
+.segs i{border-radius:6px!important}
+.bars i{border-radius:8px 8px 3px 3px!important}
+.m{border-radius:18px!important}
+.sheet{border-radius:28px 28px 0 0!important}
+.sheet .grab{border-radius:3px!important;width:44px}
+.masonry .g.mine::after,.badge,.lpin .ct{border-radius:999px!important}
+.lpin .ph{border-radius:18px!important}
+.rcard .th,.mapcard .ph{border-radius:14px!important}
+.acts-big{border-top:0!important}
+.acts-big button,.acts-big label{border:1.2px solid #111!important;border-radius:999px;padding:10px 18px!important;margin-bottom:6px;font-size:28px!important}
+
 </style>
 
 
@@ -1379,7 +1404,7 @@ setInterval(pullHealthSteps,5*60*1000);
 
 
 /* ===== Auto-Update: neue Version erkennen und neu laden ===== */
-const APP_VERSION='202612132140';
+const APP_VERSION='202612132143';
 async function checkUpdate(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();
   const m=t.match(/const APP_VERSION='(\d+)'/);if(m&&m[1]!==APP_VERSION){toast('Neue Version wird geladen …');setTimeout(()=>location.reload(),600)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
