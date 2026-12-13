@@ -321,9 +321,11 @@ sup.n{font-family:"Inter Tight";font-weight:500}
 .arr{border-radius:0;border:1.2px solid currentColor;width:26px;height:26px}
 .arr.fill{background:#111;color:#fff}
 /* nav */
-nav{background:#111;border-radius:0;padding:5px;box-shadow:none;bottom:calc(14px + env(safe-area-inset-bottom))}
-nav button{border-radius:0;color:#9a9a9a;height:42px}
-nav button.on{background:var(--m);color:#111}
+nav{background:#111;border-radius:999px;padding:6px;gap:6px;box-shadow:0 8px 24px rgba(0,0,0,.22);bottom:calc(14px + env(safe-area-inset-bottom))}
+nav button{width:48px;height:48px;border-radius:50%;color:#9a9a9a;outline:none;-webkit-tap-highlight-color:transparent;transition:background .25s,color .25s,transform .25s}
+nav button:focus,nav button:focus-visible{outline:none;box-shadow:none}
+nav button.on{background:var(--m);color:#111;animation:navpop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes navpop{0%{transform:scale(.6)}100%{transform:scale(1)}}
 /* ---------- QUESTS ---------- */
 #quests{background:var(--p)}
 .hero{padding:14px 20px 0}
@@ -1377,7 +1379,7 @@ setInterval(pullHealthSteps,5*60*1000);
 
 
 /* ===== Auto-Update: neue Version erkennen und neu laden ===== */
-const APP_VERSION='202612132006';
+const APP_VERSION='202612132140';
 async function checkUpdate(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();
   const m=t.match(/const APP_VERSION='(\d+)'/);if(m&&m[1]!==APP_VERSION){toast('Neue Version wird geladen …');setTimeout(()=>location.reload(),600)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
