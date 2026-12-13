@@ -1375,6 +1375,13 @@ function renderHealthCard(){const el=$('#healthcard');if(!el)return;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullHealthSteps()});
 setInterval(pullHealthSteps,5*60*1000);
 
+
+/* ===== Auto-Update: neue Version erkennen und neu laden ===== */
+const APP_VERSION='202612132006';
+async function checkUpdate(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();
+  const m=t.match(/const APP_VERSION='(\d+)'/);if(m&&m[1]!==APP_VERSION){toast('Neue Version wird geladen …');setTimeout(()=>location.reload(),600)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+setTimeout(checkUpdate,1500);
 /* ===== persistence (this device only) ===== */
 const KEY='creative-walks-v1';
 const localKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
