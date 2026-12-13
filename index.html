@@ -362,8 +362,8 @@ nav button.on{background:var(--m);color:#111;animation:navpop .35s cubic-bezier(
 .creators .row::-webkit-scrollbar{display:none}
 .creators .u{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 11.5px "Inter Tight";color:#111}
 .creators .u i{display:block;width:58px;height:58px;border-radius:50%;background-size:cover;background-position:center}
-.creators .u.me i{width:84px;height:84px;box-shadow:0 0 0 2px #111}
-.creators .u.me em{font-style:normal;font-weight:600}
+.creators .u.self i{width:84px;height:84px;box-shadow:0 0 0 2px #111}
+.creators .u.self em{font-style:normal;font-weight:600}
 /* list on magenta like "DESIGN / freelancers" */
 .mag{background:var(--m);padding:22px 0 26px;margin-top:0}
 .mag .sech{padding:0 20px 6px;display:block}
@@ -931,7 +931,7 @@ function renderQuests(){
   $('#qsub').textContent=QUESTS.length+' Quests · '+POSTS.length+' Bilder';
   const ppl=[...new Set(POSTS.filter(p=>!p.mine).map(p=>p.user))].slice(0,6);const mid=Math.min(2,ppl.length);
   const row=ppl.slice(0,mid).map(u=>`<div class="u"><i style="background-image:${userAv(u)}"></i>${esc(u)}</div>`).join('')+
-    `<div class="u me"><i style="background-image:${userAv('louis')}"></i><em>${esc(myName())}</em></div>`+
+    `<div class="u self"><i style="background-image:${userAv('louis')}"></i><em>${esc(myName())}</em></div>`+
     ppl.slice(mid).map(u=>`<div class="u"><i style="background-image:${userAv(u)}"></i>${esc(u)}</div>`).join('');
   $('#creators').innerHTML=`<div class="hd"><b>Top Walker:</b><span>Du bist in den Top 25!</span></div><div class="row">${row}</div>`;
   const d=QUESTS[0];
@@ -1452,7 +1452,7 @@ setInterval(pullHealthSteps,5*60*1000);
 
 
 /* ===== Auto-Update: neue Version erkennen und neu laden ===== */
-const APP_VERSION='202612132154';
+const APP_VERSION='202612132156';
 async function checkUpdate(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();
   const m=t.match(/const APP_VERSION='(\d+)'/);if(m&&m[1]!==APP_VERSION){toast('Neue Version wird geladen …');setTimeout(()=>location.reload(),600)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
