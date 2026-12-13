@@ -1474,9 +1474,14 @@ setInterval(pullHealthSteps,5*60*1000);
 
 
 /* ===== Auto-Update: neue Version erkennen und neu laden ===== */
-const APP_VERSION='202612132339';
-async function checkUpdate(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();
-  const m=t.match(/const APP_VERSION='(\d+)'/);if(m&&m[1]!==APP_VERSION){toast('Neue Version wird geladen …');setTimeout(()=>location.reload(),600)}}catch(e){}}
+const APP_VERSION='202612132340';
+async function checkUpdate(){if(!/github\.io$/.test(location.hostname))return; // nur in der echten App
+  try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();
+  const m=t.match(/const APP_VERSION='(\d+)'/);if(!m||m[1]===APP_VERSION)return;
+  let tried=null;try{tried=sessionStorage.getItem('cw-upd')}catch(e){}
+  if(tried===m[1])return; // nicht in Schleife neu laden
+  try{sessionStorage.setItem('cw-upd',m[1])}catch(e){}
+  toast('Neue Version wird geladen …');setTimeout(()=>location.reload(),600)}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 setTimeout(checkUpdate,1500);
 
