@@ -507,7 +507,21 @@ nav button.on{background:var(--m);color:#111;animation:navpop .35s cubic-bezier(
 .acts-big svg{width:26px;height:26px;flex:none}
 .field{border-radius:0;background:#fff;box-shadow:inset 0 0 0 1.2px #111}
 #toast{background:#111;color:#fff;border-radius:999px}
-#mapnote{display:none;position:absolute;left:20px;right:20px;top:130px;z-index:6;background:#fff;border:1.2px solid #111;border-radius:22px;padding:14px 16px;font:500 13px/1.35 "Inter Tight"}
+#mapdaily{position:absolute;left:12px;top:calc(118px + env(safe-area-inset-top));z-index:6;max-width:calc(100% - 84px);animation:mdin .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes mdin{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.md-main{display:flex;align-items:center;gap:10px;background:var(--m);color:#111;border-radius:999px;padding:5px 34px 5px 5px;box-shadow:0 6px 18px rgba(0,0,0,.18);text-align:left}
+.md-main i{position:relative;flex:none;width:52px;height:52px;border-radius:50%;background-size:cover;background-position:center}
+.md-main i svg{position:absolute;inset:-3px;width:58px;height:58px}
+.md-t{display:flex;flex-direction:column;min-width:0}
+.md-t small{font:600 10px "Inter Tight";letter-spacing:.06em;text-transform:uppercase}
+.md-t b{font:600 14.5px "Inter Tight";letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-t em{font:500 12px "Inter Tight";font-style:normal}
+.md-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.12);color:#111;font:500 18px/1 "Inter Tight";display:flex;align-items:center;justify-content:center}
+.md-dot{position:relative;width:58px;height:58px;border-radius:50%;padding:4px;background:var(--m);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.md-dot i{display:block;width:100%;height:100%;border-radius:50%;background-size:cover;background-position:center}
+.md-dot span{position:absolute;right:-3px;top:-3px;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+
+#mapnote{display:none;position:absolute;left:20px;right:20px;top:200px;z-index:6;background:#fff;border:1.2px solid #111;border-radius:22px;padding:14px 16px;font:500 13px/1.35 "Inter Tight"}
 #mapnote b{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
 #mosaic{display:none!important}
 /* ===== Profil ===== */
@@ -608,6 +622,7 @@ nav button.on{background:var(--m);color:#111;animation:navpop .35s cubic-bezier(
       <div class="ava" id="meava2" style="width:40px;height:40px;border:0"></div>
     </div>
     <div class="mchips" id="mchips"></div>
+    <div id="mapdaily"></div>
     <button class="fab" style="bottom:252px" onclick="toggleRoutes()" title="Strecken anderer">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M4 19c4 0 3-6 8-6s4-8 8-8"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="5" r="2"/></svg>
     </button>
@@ -926,6 +941,7 @@ function go(s){
   if(s==='quests')renderQuests();
   if(s==='chats')renderChats();
   if(s==='profile')renderProfile();
+  if(s==='map')renderMapDaily();
   try{history.replaceState(null,'','#'+s)}catch(e){}
 }
 
@@ -1344,7 +1360,7 @@ async function doShare(){
 function addMyPost(qid,dataUrl,caption,remote,ll){
   const q=QUESTS.find(x=>x.id===qid);
   if(!remote)POSTS.unshift({id:Date.now(),q:qid,user:myName(),ucol:'#000',img:`url('${dataUrl}')`,lat:ll?ll[0]:null,lng:ll?ll[1]:null,x:900,y:960,likes:0,liked:false,cap:caption||('Mein Beitrag zu „'+q.name+'“'),ts:Date.now(),h:0,mine:true});
-  progress[qid]=(progress[qid]||0)+1; if(progress[qid]>=q.goal&&!done.has(qid)){done.add(qid);toast('Quest erledigt · +'+q.xp+' XP')}else toast('Gepostet · Karte & Feed'); save();
+  progress[qid]=(progress[qid]||0)+1; if(progress[qid]>=q.goal&&!done.has(qid)){done.add(qid);toast('Quest erledigt · +'+q.xp+' XP')}else toast('Gepostet · Karte & Feed'); save(); renderMapDaily();
 }
 function rowToPost(r){
   const url=cloud.sb.storage.from('photos').getPublicUrl(r.image_path).data.publicUrl;
@@ -1458,7 +1474,7 @@ setInterval(pullHealthSteps,5*60*1000);
 
 
 /* ===== Auto-Update: neue Version erkennen und neu laden ===== */
-const APP_VERSION='202612132213';
+const APP_VERSION='202612132339';
 async function checkUpdate(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();
   const m=t.match(/const APP_VERSION='(\d+)'/);if(m&&m[1]!==APP_VERSION){toast('Neue Version wird geladen …');setTimeout(()=>location.reload(),600)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
@@ -1494,6 +1510,19 @@ function editProfile(){openSheet(`<div class="grab"></div><div class="sheet-body
   ${(()=>{try{return localStorage.getItem('cw-avatar')}catch(e){return null}})()?'<button class="btn light full" onclick="localStorage.removeItem(\'cw-avatar\');closeSheet();renderProfile();renderQuests()">Profilbild entfernen</button>':''}</div></div>`)}
 function saveProfile(){const n=$('#pfn').value.trim().replace(/\s+/g,'_').slice(0,30);if(!n){toast('Bitte einen Namen eingeben');return}
   try{localStorage.setItem('cw-name',n)}catch(e){}POSTS.forEach(p=>{if(p.mine)p.user=n});closeSheet();renderProfile();renderQuests();toast('Gespeichert')}
+
+
+/* ===== Daily Quest Popup auf der Karte ===== */
+let mapDailyMin=false;try{mapDailyMin=sessionStorage.getItem('cw-md')==='1'}catch(e){}
+function renderMapDaily(){const el=$('#mapdaily');if(!el)return;const q=QUESTS[0],pr=Math.min(progress[q.id]||0,q.goal),isD=done.has(q.id);
+  el.className=mapDailyMin?'min':'';
+  el.innerHTML=mapDailyMin
+    ?`<button class="md-dot" onclick="toggleMapDaily(false)" aria-label="Daily Quest anzeigen"><i style="background-image:${art(q.id,999)}"></i><span>✦</span></button>`
+    :`<button class="md-main" onclick="openQuest('${q.id}')"><i style="background-image:${art(q.id,999)}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3"/><circle cx="18" cy="18" r="16" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="${(pr/q.goal*100.5).toFixed(1)} 100.5" transform="rotate(-90 18 18)" stroke-linecap="round"/></svg></i>
+       <span class="md-t"><small>✦ Daily Quest</small><b>${esc(q.name)}</b><em>${isD?'Erledigt ✓':pr+' von '+q.goal+' · +'+q.xp+' XP'}</em></span></button>
+       <button class="md-x" onclick="toggleMapDaily(true)" aria-label="Minimieren">×</button>`;
+}
+function toggleMapDaily(min){mapDailyMin=min;try{sessionStorage.setItem('cw-md',min?'1':'0')}catch(e){}renderMapDaily()}
 
 /* ===== persistence (this device only) ===== */
 const KEY='creative-walks-v1';
