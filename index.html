@@ -293,7 +293,7 @@ nav button.on{background:#fff;color:#000}
 </style>
 <style id="theme-magenta">
 /* ===== Theme: Magenta – flach, klar, schwarze Linien, Strichzeichnung ===== */
-:root{--m:#e3467d;--p:#f7d9de;--s:#efc890;--k:#111;
+:root{--m:#e3467d;--p:#ffffff;--s:#efc890;--k:#111;
   --bg:var(--p);--ink:#111;--card:transparent;--grey:#5a2a3a;--rule:#111;--orange:var(--m);--lav:var(--s);--lav-ink:#111;--black:#111;--accent:#111;--pink:var(--m);
   --dots:none;--dots-w:none}
 body{background:#5b5b5b}
@@ -327,9 +327,9 @@ nav button.on{background:var(--m);color:#111}
 /* ---------- QUESTS ---------- */
 #quests{background:var(--p)}
 .hero{padding:14px 20px 0}
-.hero h2{margin:0;font:500 38px/1.02 "Inter Tight";letter-spacing:-.045em;max-width:300px}
+.hero h2{margin:6px 0 0;font:500 44px/1 "Inter Tight";letter-spacing:-.045em;max-width:300px}
 .hero svg{display:block;width:100%;height:auto;margin:6px 0 4px}
-.hero p{margin:0 0 14px;font:500 13.5px/1.35 "Inter Tight";max-width:240px}
+.hero p{margin:14px 0 16px;font:500 13.5px/1.35 "Inter Tight";max-width:240px}
 .hero .hbtns{display:flex;flex-direction:column;gap:6px}
 .stats{display:flex;gap:16px;margin:18px 20px 0;padding:10px 0;border:0;border-top:1px solid #111;border-bottom:1px solid #111}
 .stats div{flex:none;padding:0!important;border:0!important}
@@ -518,25 +518,7 @@ nav button.on{background:var(--m);color:#111}
     <div class="hhead"><div><h1>Meine Quests<sup class="n" id="qn" style="font-size:11px">7</sup></h1><span id="qsub">Kreative Aufgaben für deinen Spaziergang</span></div>
       <button class="srch" onclick="go('map')" aria-label="Suchen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></div>
     <div class="stack" id="stack"></div>
-    <div class="hero"><h2>Geh raus und mach was Kreatives</h2><svg viewBox="0 0 320 230" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <path d="M40 210 C90 200 230 204 300 212"/>
- <path d="M62 40 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6z" fill="#fff"/>
- <path d="M262 26 l4 -9 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4z"/>
- <path d="M96 70 c-10 -12 -26 -6 -22 6" /><circle cx="92" cy="92" r="3" fill="#111"/>
- <path d="M246 120 c0 -14 22 -14 22 0 c0 10 -11 22 -11 22 s-11 -12 -11 -22z" fill="#fff"/><circle cx="257" cy="119" r="3.5"/>
- <path d="M52 196 v-26"/><circle cx="52" cy="164" r="7" fill="#fff"/><path d="M52 158 v-5 M58 164 h5 M46 164 h-5 M52 170 v5"/>
- <path d="M226 74 c12 -4 22 6 30 0"/><path d="M226 86 c12 -4 22 6 30 0"/>
- <path d="M151 150 L132 200 L150 205 L170 158" fill="var(--p,#f7d9de)"/>
- <path d="M178 150 L198 196 L214 190 L194 148" fill="var(--p,#f7d9de)"/>
- <ellipse cx="138" cy="206" rx="14" ry="6" fill="#111"/><ellipse cx="210" cy="196" rx="14" ry="6" fill="#111" transform="rotate(-18 210 196)"/>
- <path d="M146 86 C134 100 134 136 144 154 L198 154 C206 132 204 98 190 86 Z" fill="#fff"/>
- <circle cx="168" cy="62" r="21" fill="#fff"/>
- <path d="M147 64 C140 34 184 26 192 50 C198 66 190 80 184 70 C178 54 162 50 150 60 Z" fill="#111"/>
- <path d="M162 70 c3 3 7 3 10 0"/><circle cx="160" cy="62" r="1.6" fill="#111"/><circle cx="174" cy="62" r="1.6" fill="#111"/>
- <rect x="148" y="100" width="42" height="28" rx="5" fill="#fff"/><circle cx="169" cy="114" r="8.5"/><circle cx="169" cy="114" r="3.5" fill="#111"/><path d="M178 100 v-5 h8 v5"/>
- <path d="M148 110 c-6 2 -8 10 -2 14" /><path d="M190 110 c6 2 8 10 2 14"/>
- <path d="M196 92 l18 -14" /><path d="M210 72 l10 -4 M214 82 l12 2 M206 66 l4 -10"/>
-</svg>
+    <div class="hero"><h2>Geh raus und mach was Kreatives</h2>
       <p>Kleine Quests für deinen Spaziergang: fotografieren, sammeln, entdecken. Alles landet im Feed und auf der Karte.</p>
       <div class="hbtns"><button class="rbtn out" onclick="openQuest(QUESTS[0].id)">Daily Quest starten</button><button class="rbtn" onclick="go('feed')">Zum Feed</button></div></div>
     <div class="stats">
