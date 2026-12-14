@@ -507,6 +507,23 @@ nav button.on{background:var(--m);color:#111;animation:navpop .35s cubic-bezier(
 .acts-big svg{width:26px;height:26px;flex:none}
 .field{border-radius:0;background:#fff;box-shadow:inset 0 0 0 1.2px #111}
 #toast{background:#111;color:#fff;border-radius:999px}
+/* ===== Local Quests ===== */
+.qmode{display:inline-flex;margin-top:14px;padding:4px;border-radius:999px;box-shadow:inset 0 0 0 1.2px #111}
+.qmode button{height:34px;padding:0 18px;border-radius:999px;font:600 13.5px "Inter Tight";color:#111}
+.qmode button.on{background:#111;color:#fff}
+.linfo{margin-top:12px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.55)}
+.linfo b{display:block;font:600 14px "Inter Tight"}.linfo span{display:block;font:500 12.5px/1.35 "Inter Tight";margin-top:2px}
+.fact{margin:6px 0 16px;padding:14px 16px;border-radius:20px;background:var(--m);color:#111}
+.fact .mono{color:#111!important}
+.fact p{margin:6px 0 6px!important;font:600 15px/1.35 "Inter Tight"!important;color:#111!important}
+.fact small{display:block;font:500 11px "Inter Tight";opacity:.75;margin-bottom:10px}
+.fact .dist{display:block;font:600 13px "Inter Tight";margin-bottom:10px}
+.fact .pill{background:#111;color:#fff;box-shadow:none}
+.lq{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:999px;background:#111;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer;transform:translateX(-22px)}
+.lq i{width:34px;height:34px;border-radius:50%;background:var(--m);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px}
+.lq span{font:600 12.5px "Inter Tight";white-space:nowrap}
+.lq.done i{background:#7cc36e}
+
 #mapdaily{position:absolute;left:12px;top:calc(118px + env(safe-area-inset-top));z-index:6;max-width:calc(100% - 84px);animation:mdin .35s cubic-bezier(.2,1.4,.4,1)}
 @keyframes mdin{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 .md-main{display:flex;align-items:center;gap:10px;background:var(--m);color:#111;border-radius:999px;padding:5px 34px 5px 5px;box-shadow:0 6px 18px rgba(0,0,0,.18);text-align:left}
@@ -601,7 +618,9 @@ nav button.on{background:var(--m);color:#111;animation:navpop .35s cubic-bezier(
     <div class="panel" id="daily"></div>
     <div class="creators" id="creators"></div>
     <div class="mag">
-    <div class="sech"><span class="mono"><span>Creative Walks</span><span>• DE</span></span><h2 class="big">quests</h2></div>
+    <div class="sech"><span class="mono"><span>Creative Walks</span><span id="qcity">• DE</span></span><h2 class="big">quests</h2>
+      <div class="qmode"><button id="qm-g" onclick="setQuestMode('global')">Global</button><button id="qm-l" onclick="setQuestMode('local')">Lokal</button></div>
+      <div id="localinfo"></div></div>
     <div class="qlist" id="qlist"></div>
     <div class="mosaic" id="mosaic"></div>
     <div class="foot">
@@ -902,6 +921,36 @@ function buildWorld(){
 
 /* ================= state ================= */
 let progress={}; QUESTS.forEach((q,i)=>progress[q.id]=[2,4,4,0,1,1,3][i]||0);
+/* ===== LOCAL QUESTS (stadtbasiert) ===== */
+const CITIES={trier:{name:'Trier',center:[49.7560,6.6410],radius:12000}};
+const LOCAL_QUESTS=[
+ {id:'trier-dom',city:'trier',lat:49.7563,lng:6.6431,name:'Tier-Safari im Dom',short:'Dom-Tiere',emoji:'🐭',color:'#e3467d',
+  pal:['#3b2a4d','#e3467d','#f7d9de','#efc890','#7b6a5a','#111111'],
+  desc:'Am und im Trierer Dom verstecken sich Tiere in Stein und Holz. Geh auf Spurensuche!',
+  fact:'Im Kreuzgang neben dem Dom ist in einem Säulenkapitell eine winzige Computermaus versteckt. Es gibt sogar eine eigene Familienführung zu den Tier-Geheimnissen des Doms.',
+  src:'Tourist-Information Trier / Dom-Information',
+  steps:['Finde 3 versteckte Tiere am oder im Dom','Suche die Computermaus im Kreuzgang','Fotografiere deinen Lieblingsfund'],goal:3,xp:80},
+ {id:'trier-porta',city:'trier',lat:49.75972,lng:6.64389,name:'Das schwarze Tor',short:'Porta Nigra',emoji:'🏛️',color:'#e3467d',
+  pal:['#2a2a2a','#5a5048','#9a8f84','#efc890','#e3467d','#d8d0c4'],
+  desc:'Das besterhaltene römische Stadttor – erbaut um 170 n. Chr.',
+  fact:'Ihren Namen „schwarzes Tor“ bekam die Porta Nigra erst im Mittelalter: Der ursprünglich helle Sandstein hat sich mit der Zeit dunkel verfärbt.',
+  src:'ADAC Maps / Kuladig',
+  steps:['Finde die hellste und die dunkelste Stelle am Stein','Fotografiere das Tor von der Stadt- und der Landseite','Ein Detail ganz nah: Fugen, Löcher, Spuren'],goal:3,xp:60},
+ {id:'trier-basilika',city:'trier',lat:49.7533,lng:6.6433,name:'Der Riesen-Raum',short:'Basilika',emoji:'🧱',color:'#e3467d',
+  pal:['#7a2e1e','#b5553c','#e3a27a','#f7d9de','#e3467d','#2a2a2a'],
+  desc:'Die Konstantinbasilika war der Thronsaal von Kaiser Konstantin.',
+  fact:'Sie ist der größte erhaltene Saalbau der römischen Antike – innen rund 67 m lang und 33 m hoch. Die Fenster sind unterschiedlich groß und lassen den Raum noch größer wirken.',
+  src:'Kuladig / Structurae / History Hit',
+  steps:['Stell dich in die Mitte und fotografiere nach oben','Finde die optische Täuschung bei den Fenstern'],goal:2,xp:60},
+ {id:'trier-markt',city:'trier',lat:49.7566,lng:6.6413,name:'Affen am Brunnen',short:'Hauptmarkt',emoji:'🐒',color:'#e3467d',
+  pal:['#1f3b5c','#e3467d','#efc890','#f7f1e3','#6b8f5a','#111111'],
+  desc:'Der Hauptmarkt mit Marktkreuz und Petrusbrunnen.',
+  fact:'Das Marktkreuz steht seit 958 hier. Am Petrusbrunnen findest du vier Figuren für die Tugenden – und freche Affen.',
+  src:'Tourist-Information Trier / Kuladig',
+  steps:['Zähle die Affen am Petrusbrunnen','Finde das Marktkreuz von 958','Fotografiere den witzigsten Affen'],goal:2,xp:50}
+];
+LOCAL_QUESTS.forEach(q=>{q.local=true;QUESTS.push(q);progress[q.id]=0});
+let questMode='global';try{questMode=localStorage.getItem('cw-qmode')||'global'}catch(e){}
 let done=new Set(['herbst']);
 let steps=0, walking=null, walkSec=0;
 const WEEK=[7420,10230,5310,8890,12040,6150,0]; // last = today (filled live)
@@ -962,9 +1011,11 @@ function renderQuests(){
     <div class="dcard"><div class="img" style="background-image:${art(d.id,999)}"></div>
       <div class="body"><h3>${esc(d.name)}</h3><p>${esc(d.desc)}</p><span class="mono" style="color:var(--grey)">Fortschritt ${progress[d.id]}/${d.goal} · ${POSTS.filter(p=>p.q===d.id).length} Bilder in der Community</span>
       <div class="meta"><b>Quest starten</b><button class="arr fill" onclick="openQuest('${d.id}')" style="width:38px;height:38px">${ARR}</button></div></div></div>`;
-  $('#qlist').innerHTML=QUESTS.slice(1).map((q,i)=>{const p=Math.min(progress[q.id],q.goal),isD=done.has(q.id);
+  renderQuestModeUI();
+  const listQ=questMode==='local'?QUESTS.filter(q=>q.local):QUESTS.filter(q=>!q.local).slice(1);
+  $('#qlist').innerHTML=listQ.map((q,i)=>{const p=Math.min(progress[q.id]||0,q.goal),isD=done.has(q.id);
     return `<button class="qrow ${isD?'done':''}" onclick="openQuest('${q.id}')"><div class="t"><b>${esc(q.name)}</b><p>${esc(q.desc)}</p>
-    <div class="tags"><span>/${isD?'erledigt':p+' von '+q.goal}</span><span>/${POSTS.filter(x=>x.q===q.id).length} Bilder</span></div>
+    <div class="tags"><span>/${isD?'erledigt':p+' von '+q.goal}</span>${q.local?`<span>/📍 ${esc(CITIES[q.city].name)}${meLL?' · '+fmtDist(distM(meLL,[q.lat,q.lng])):''}</span>`:`<span>/${POSTS.filter(x=>x.q===q.id).length} Bilder</span>`}</div>
     <div class="num">+${q.xp}<small>/XP</small></div></div><div class="th" style="background-image:${art(q.id,77)}"></div></button>`}).join('');
   const pics=POSTS.slice(0,5);
   $('#mosaic').innerHTML=`<div style="background-image:${pics[0].img}"><span class="arr">${ARR}</span></div><div class="o"></div><div class="w" style="background-image:${pics[2].img}"><span class="arr">${ARR}</span></div><div class="o" style="background:var(--lav)"></div><div style="background-image:${pics[4].img}"><span class="arr">${ARR}</span></div>`;
@@ -977,6 +1028,7 @@ function openQuest(id){
   openSheet(`<div class="grab"></div><div class="sheet-hero" style="background-image:${art(id,321)}"><span class="pill white sm">${q.emoji} ${esc(q.short)}</span></div>
    <div class="sheet-body"><span class="mono" style="color:var(--grey)">Quest — ${progress[id]}/${q.goal} · +${q.xp} XP · ${n} Bilder</span>
    <h2 class="big">${esc(q.name)}</h2><p>${esc(q.desc)}</p>
+   ${q.local?`<div class="fact"><span class="mono">✦ Fun Fact · 📍 ${esc(CITIES[q.city].name)}</span><p>${esc(q.fact)}</p><small>Quelle: ${esc(q.src)}</small>${meLL?`<b class="dist">${distM(meLL,[q.lat,q.lng])<150?'Du bist vor Ort ✓':fmtDist(distM(meLL,[q.lat,q.lng]))+' entfernt'}</b>`:''}<button class="pill sm" onclick="showLocalOnMap('${q.id}')">Auf der Karte zeigen</button></div>`:''}
    <ul class="steps-list">${q.steps.map((s,i)=>`<li><span class="mono">${pad(i+1)}</span>${esc(s)}</li>`).join('')}</ul>
    <div class="acts-big">
      <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Hochladen<input type="file" accept="image/*" hidden onchange="uploadFor('${id}',this)"></label>
@@ -1284,6 +1336,7 @@ function drawPins(){if(!lmap)return;
   groups.forEach(g=>{const top=g.items.find(p=>p.mine)||g.items[0];const el=document.createElement('div');el.innerHTML=pinHTML(top,g.items.length);
     el.addEventListener('click',e=>{e.stopPropagation();if(g.items.length>1&&lmap.getZoom()<18){lmap.easeTo({center:xy(g.ll),zoom:Math.min(19,lmap.getZoom()+2)})}else showCard(top,g.items.length)});
     pinMks.push(new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(xy(g.ll)).addTo(lmap))});
+  drawLocalMarks();
 }
 function showCard(p,n){const q=QUESTS.find(x=>x.id===p.q)||QUESTS[0];
   $('#routes').style.display='none';const mc=$('#mapcard');mc.style.display='flex';
@@ -1474,7 +1527,7 @@ setInterval(pullHealthSteps,5*60*1000);
 
 
 /* ===== Auto-Update: neue Version erkennen und neu laden ===== */
-const APP_VERSION='202612132340';
+const APP_VERSION='202612141357';
 async function checkUpdate(){if(!/github\.io$/.test(location.hostname))return; // nur in der echten App
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();
   const m=t.match(/const APP_VERSION='(\d+)'/);if(!m||m[1]===APP_VERSION)return;
@@ -1528,6 +1581,27 @@ function renderMapDaily(){const el=$('#mapdaily');if(!el)return;const q=QUESTS[0
        <button class="md-x" onclick="toggleMapDaily(true)" aria-label="Minimieren">×</button>`;
 }
 function toggleMapDaily(min){mapDailyMin=min;try{sessionStorage.setItem('cw-md',min?'1':'0')}catch(e){}renderMapDaily()}
+
+
+/* ===== LOCAL QUESTS – Logik ===== */
+let localMks=[];
+function fmtDist(m){return m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace('.',',')+' km'}
+function nearCity(){if(!meLL)return null;for(const k in CITIES){if(distM(meLL,CITIES[k].center)<CITIES[k].radius)return k}return null}
+function setQuestMode(m){questMode=m;try{localStorage.setItem('cw-qmode',m)}catch(e){}if(m==='local'&&!meLL&&navigator.geolocation)getLL().then(()=>renderQuests());renderQuests()}
+function renderQuestModeUI(){
+  const g=$('#qm-g'),l=$('#qm-l');if(!g)return;g.classList.toggle('on',questMode==='global');l.classList.toggle('on',questMode==='local');
+  const ci=nearCity();$('#qcity').textContent=ci?'📍 '+CITIES[ci].name:'• DE';
+  const box=$('#localinfo');if(questMode!=='local'){box.innerHTML='';return}
+  const n=QUESTS.filter(q=>q.local).length;
+  box.innerHTML=ci?`<div class="linfo"><b>📍 Du bist in ${esc(CITIES[ci].name)}</b><span>${n} Local Quests mit Fun Facts – geh hin und such!</span></div>`
+    :`<div class="linfo"><b>Local Quests: Trier</b><span>${meLL?'Du bist gerade nicht in Trier. Die Quests kannst du trotzdem ansehen – bald kommen weitere Städte.':'Erlaube deinen Standort, dann zeigen wir dir Local Quests in deiner Nähe.'}</span></div>`;
+}
+function drawLocalMarks(){if(!lmap)return;localMks.forEach(m=>m.remove());localMks=[];
+  QUESTS.filter(q=>q.local).forEach(q=>{const el=document.createElement('div');const d=done.has(q.id);
+    el.innerHTML=`<div class="lq ${d?'done':''}"><i>${q.emoji}</i><span>${esc(q.short)}</span></div>`;
+    el.addEventListener('click',e=>{e.stopPropagation();openQuest(q.id)});
+    localMks.push(new maplibregl.Marker({element:el,anchor:'left'}).setLngLat([q.lng,q.lat]).addTo(lmap))})}
+function showLocalOnMap(id){const q=QUESTS.find(x=>x.id===id);closeSheet();go('map');setTimeout(()=>{if(lmap)lmap.flyTo({center:[q.lng,q.lat],zoom:17})},350)}
 
 /* ===== persistence (this device only) ===== */
 const KEY='creative-walks-v1';
