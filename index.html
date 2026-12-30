@@ -376,7 +376,7 @@ nav button.on{background:var(--m);color:#111;animation:navpop .35s cubic-bezier(
 .qrow .t{flex:1;min-width:0}
 .qrow b{display:block;font:600 15px "Space Mono";letter-spacing:-.01em;text-transform:none}
 .qrow p{margin:4px 0 10px;font:500 12.5px/1.35 "Space Mono";max-width:230px}
-.qrow .tags{display:flex;gap:14px;font:500 12.5px "Space Mono"}
+.qrow b+.tags{margin-top:8px}.qrow .tags{display:flex;gap:14px;font:500 12.5px "Space Mono"}
 .qrow .num{margin-top:12px;font:500 34px "Space Mono";letter-spacing:-.04em;line-height:1}
 .qrow .num small{font-size:12px;letter-spacing:0;margin-left:3px}
 .qrow .th{width:46px;height:46px;border-radius:50%;flex:none;margin-top:2px;box-shadow:0 0 0 1.5px #111}
@@ -1063,7 +1063,7 @@ function renderQuests(){
   renderQuestModeUI();
   const listQ=questMode==='local'?QUESTS.filter(q=>q.local):QUESTS.filter(q=>!q.local).slice(1);
   $('#qlist').innerHTML=listQ.map((q,i)=>{const p=Math.min(progress[q.id]||0,q.goal),isD=done.has(q.id);
-    return `<button class="qrow ${isD?'done':''}" onclick="openQuest('${q.id}')"><div class="t"><b>${esc(q.name)}</b><p>${esc(q.desc)}</p>
+    return `<button class="qrow ${isD?'done':''}" onclick="openQuest('${q.id}')"><div class="t"><b>${esc(q.name)}</b>
     <div class="tags"><span>/${isD?'erledigt':p+' von '+q.goal}</span>${q.local?`<span>/📍 ${esc(CITIES[q.city].name)}${meLL?' · '+fmtDist(distM(meLL,[q.lat,q.lng])):''}</span>`:`<span>/${POSTS.filter(x=>x.q===q.id).length} Bilder</span>`}</div>
     <div class="num">+${q.xp}<small>/XP</small></div></div><div class="th" style="background-image:${art(q.id,77)}"></div></button>`}).join('');
   const pics=POSTS.slice(0,5);
@@ -1576,7 +1576,7 @@ setInterval(pullHealthSteps,5*60*1000);
 
 
 /* ===== Auto-Update: neue Version erkennen und neu laden ===== */
-const APP_VERSION='202612302228';
+const APP_VERSION='202612302319';
 async function checkUpdate(){if(!/github\.io$/.test(location.hostname))return; // nur in der echten App
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();
   const m=t.match(/const APP_VERSION='(\d+)'/);if(!m||m[1]===APP_VERSION)return;
