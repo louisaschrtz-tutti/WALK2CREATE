@@ -685,6 +685,8 @@ nav button.on{background:#111!important;color:#fff!important}
 .rw-num small{font:700 14px "Space Mono",monospace;letter-spacing:0}
 .rw-sub{display:block;font:500 12.5px "Space Mono",monospace;margin-bottom:16px}
 .reward .rbtn{margin-top:14px}
+.rw-hint{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:18px;padding:12px 16px;border-radius:999px;background:#f0f0f0;color:#111;font:500 12px/1.3 "Space Mono",monospace;text-align:left}
+.rw-hint b{flex:none;width:28px;height:28px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
 </style>
 
 </head>
@@ -1621,7 +1623,7 @@ setInterval(pullHealthSteps,5*60*1000);
 
 
 /* ===== Auto-Update: neue Version erkennen und neu laden ===== */
-const APP_VERSION='202612310138';
+const APP_VERSION='202612310140';
 async function checkUpdate(){if(!/github\.io$/.test(location.hostname))return; // nur in der echten App
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();
   const m=t.match(/const APP_VERSION='(\d+)'/);if(!m||m[1]===APP_VERSION)return;
@@ -1640,8 +1642,8 @@ function renderReward(){
   const xp=totalXP(),got=Math.floor(xp/REWARD_XP),inLvl=xp%REWARD_XP,need=REWARD_XP-inLvl,pct=Math.round(inLvl/REWARD_XP*100);
   const used=+(localStorage.getItem('cw-rew-used')||0),open=got-used;
   el.innerHTML=open>0
-   ?`<span class="mono">☕ Café-Gutschein</span><div class="rw-num">Freigeschaltet</div><button class="rbtn" onclick="redeemReward()">Gutschein zeigen</button>`
-   :`<span class="mono">☕ Café-Gutschein</span><div class="rw-num">${fmt(need)}<small> XP</small></div><span class="rw-sub">bis 10 % Rabatt im Partner-Café</span><div class="pf-bar"><i style="width:${pct}%"></i></div>`;
+   ?`<span class="mono">☕ Café-Gutschein</span><div class="rw-num">Freigeschaltet</div><button class="rbtn" onclick="redeemReward()">Gutschein zeigen</button><button class="rw-hint" onclick="go('chats')"><span>💡 Finde Freunde und spaziert zusammen zum Café</span><b>→</b></button>`
+   :`<span class="mono">☕ Café-Gutschein</span><div class="rw-num">${fmt(need)}<small> XP</small></div><span class="rw-sub">bis 10 % Rabatt im Partner-Café</span><div class="pf-bar"><i style="width:${pct}%"></i></div><button class="rw-hint" onclick="go('chats')"><span>💡 Finde Freunde und spaziert zusammen zum Café</span><b>→</b></button>`;
 }
 function redeemReward(){
   const code='CW-'+Math.random().toString(36).slice(2,7).toUpperCase();
