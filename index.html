@@ -680,6 +680,11 @@ nav button.on{background:#111!important;color:#fff!important}
 .pf-badges{gap:22px 8px!important}
 .title{margin-bottom:10px}
 .feedtop{justify-content:flex-end!important}
+.reward{margin:36px 24px 0;padding:22px 22px 24px;border-radius:28px;box-shadow:inset 0 0 0 1.5px #111}
+.rw-num{font:700 46px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.04em;margin:14px 0 6px}
+.rw-num small{font:700 14px "Space Mono",monospace;letter-spacing:0}
+.rw-sub{display:block;font:500 12.5px "Space Mono",monospace;margin-bottom:16px}
+.reward .rbtn{margin-top:14px}
 </style>
 
 </head>
@@ -700,6 +705,7 @@ nav button.on{background:#111!important;color:#fff!important}
       <div><b id="qs-done">1</b><span class="mono">Erledigt</span></div>
       <div><b id="qs-steps">0</b><span class="mono">Schritte</span></div>
     </div>
+    <div class="reward" id="reward"></div>
     <div class="panel" id="daily"></div>
     <div class="creators" id="creators"></div>
     <div class="mag">
@@ -1083,6 +1089,7 @@ function go(s){
 
 /* ===== QUESTS ===== */
 function renderQuests(){
+  try{renderReward()}catch(e){}
   $('#stack').innerHTML=QUESTS.slice(1,5).map((q,i)=>`<button class="s${i}" style="background-image:${art(q.id,40+i)}" onclick="openQuest('${q.id}')"><span>${esc(q.short)}</span></button>`).join('');
   $('#qsub').textContent=QUESTS.length+' Quests · '+POSTS.length+' Bilder';
   const ppl=[...new Set(POSTS.filter(p=>!p.mine).map(p=>p.user))].slice(0,6);const mid=Math.min(2,ppl.length);
@@ -1614,7 +1621,7 @@ setInterval(pullHealthSteps,5*60*1000);
 
 
 /* ===== Auto-Update: neue Version erkennen und neu laden ===== */
-const APP_VERSION='202612310137';
+const APP_VERSION='202612310138';
 async function checkUpdate(){if(!/github\.io$/.test(location.hostname))return; // nur in der echten App
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();
   const m=t.match(/const APP_VERSION='(\d+)'/);if(!m||m[1]===APP_VERSION)return;
@@ -1626,6 +1633,22 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 setTimeout(checkUpdate,1500);
 
 /* ===== PROFIL ===== */
+
+const REWARD_XP=500;
+function renderReward(){
+  const el=$('#reward');if(!el)return;
+  const xp=totalXP(),got=Math.floor(xp/REWARD_XP),inLvl=xp%REWARD_XP,need=REWARD_XP-inLvl,pct=Math.round(inLvl/REWARD_XP*100);
+  const used=+(localStorage.getItem('cw-rew-used')||0),open=got-used;
+  el.innerHTML=open>0
+   ?`<span class="mono">☕ Café-Gutschein</span><div class="rw-num">Freigeschaltet</div><button class="rbtn" onclick="redeemReward()">Gutschein zeigen</button>`
+   :`<span class="mono">☕ Café-Gutschein</span><div class="rw-num">${fmt(need)}<small> XP</small></div><span class="rw-sub">bis 10 % Rabatt im Partner-Café</span><div class="pf-bar"><i style="width:${pct}%"></i></div>`;
+}
+function redeemReward(){
+  const code='CW-'+Math.random().toString(36).slice(2,7).toUpperCase();
+  localStorage.setItem('cw-rew-used',String(+(localStorage.getItem('cw-rew-used')||0)+1));
+  alert('Dein Gutschein: '+code+'\n10 % Rabatt – an der Kasse zeigen.');
+  renderReward();
+}
 function totalXP(){const mine=POSTS.filter(p=>p.mine).length;return QUESTS.reduce((a,q)=>a+(done.has(q.id)?q.xp:0),0)+mine*10}
 function levelOf(xp){const lv=Math.floor(xp/100)+1;return {lv,cur:xp%100,next:100}}
 const LV_NAMES=['Neuling','Spaziergänger:in','Entdecker:in','Sammler:in','Künstler:in','Weltenbummler:in'];
