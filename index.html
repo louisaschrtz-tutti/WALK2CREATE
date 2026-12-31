@@ -646,6 +646,42 @@ nav button.on{background:#111!important;color:#fff!important}
 .lk.liked{background:#111!important}
 </style>
 
+<style id="theme-air">
+/* ===== Weniger Text, mehr Weißraum ===== */
+.hero p,.stats,.dcard p,.dcard .body>.mono,.creators .hd span,.mag .sech>.mono,.qrow .tags,.foot h4,.rep,.note,.qsteps:not(#healthcard),.meet .body>.mono,.meet p,.pf-tags,.pf-how,.feedtop .mono,#steps .top .mono+.mono{display:none!important}
+.hero{padding:36px 24px 0!important}
+.hero h2{margin:0 0 36px!important}
+.hero .hbtns{gap:10px!important}
+.panel{margin-top:48px!important;padding:28px 24px!important}
+.panel h2{margin:16px 0 22px!important}
+.dcard .body{padding-top:20px!important}
+.dcard .meta{padding:18px 0 20px!important}
+.creators,.mag,.meet{margin-top:20px!important}
+.creators{padding:28px 24px!important}
+.creators .row{padding-top:22px!important}
+.mag{padding:32px 0 36px!important}
+.mag .sech{padding:0 24px 24px!important}
+.qlist{padding:0 24px!important}
+.qrow{padding:24px 0!important;align-items:center!important}
+.qrow .num{margin-top:10px!important}
+.foot{padding:32px 24px 0!important}
+.mag p.mono{margin-top:28px!important;opacity:.6}
+.stephero{padding-top:28px!important;padding-bottom:36px!important}
+.minis{padding:28px 20px 0!important}
+.walkrow{padding:28px 20px 0!important}
+.weekcard,#healthcard{margin-top:28px!important}
+.meet{padding:24px!important}.meet h3{margin:16px 0 22px!important}
+.clist{padding-top:24px!important}
+.crow{padding-top:18px!important;padding-bottom:18px!important}
+.pf-head{padding-top:40px!important}
+.pf-xp{margin-top:40px!important;padding:28px 24px!important}
+.pf-sec{padding-top:44px!important}
+.pf-sec h3{margin-bottom:22px!important}
+.pf-badges{gap:22px 8px!important}
+.title{margin-bottom:10px}
+.feedtop{justify-content:flex-end!important}
+</style>
+
 </head>
 <body>
 <div id="phone">
@@ -1576,7 +1612,7 @@ setInterval(pullHealthSteps,5*60*1000);
 
 
 /* ===== Auto-Update: neue Version erkennen und neu laden ===== */
-const APP_VERSION='202612302319';
+const APP_VERSION='202612310112';
 async function checkUpdate(){if(!/github\.io$/.test(location.hostname))return; // nur in der echten App
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();
   const m=t.match(/const APP_VERSION='(\d+)'/);if(!m||m[1]===APP_VERSION)return;
